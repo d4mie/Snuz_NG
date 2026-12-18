@@ -1,47 +1,25 @@
 # snuz.ng
 
-This folder contains a lightweight, responsive static clone **inspired by** the public layout/sections of `haleon.com`.
+Source for [snuz.ng](https://snuz.ng), a static site with an online shop. It is published to GitHub Pages by GitHub Actions.
 
-## Run it locally
+## What's in the site
 
-From the workspace root:
+- Informational pages: home, who we are, strategy, our brands, our impact, investors, news, careers, articles and contact.
+- A shop (`shop.html`) with a cart (`cart.html`) and checkout (`checkout.html`) that uses Paystack. Payment setup and verification run through `api/paystack`.
+- A shipping calculator and a flavour finder.
+- A product admin page (`admin.html`) for stock.
+- Shop data and settings are backed by Supabase.
+
+## Stack
+
+Plain HTML, CSS and JavaScript, deployed as a static site on GitHub Pages with the custom domain `snuz.ng`.
+
+## Run locally
 
 ```bash
-cd "Snuz.ng"
-python3 -m http.server 5173
+npm start
 ```
 
-Then open `http://localhost:5173` in your browser.
+Then open [http://localhost:5173](http://localhost:5173).
 
-## Pages included
-
-- `index.html` (home)
-- `who-we-are.html`
-- `strategy.html`
-- `our-brands.html`
-- `our-impact.html`
-- `investors.html`
-- `news.html`
-- `careers.html`
-- `contact.html`
-
-## What’s included
-
-- `index.html`: homepage sections (hero, highlights, stats, investors, news, careers, footer)
-- `*.html`: additional top-level pages with a shared header/footer
-- `styles.css`: styling + responsive layout
-- `script.js`: mobile menu + video toggles + **embedded markdown renderer** for the internal pages
-
-## Firecrawl MCP
-
-This clone was populated using the **Firecrawl MCP** from:
-
-- branding (`formats: ["branding"]`)
-- main content (`formats: ["markdown"]`)
-- links (`formats: ["links"]`)
-- (optionally) structured extraction (`formats: ["json"]` with a schema)
-
-The internal pages include a trimmed version of scraped markdown inside `<template data-md>` blocks, rendered into HTML on load. Media URLs are referenced directly from their public locations.
-
-If you plan to publish a clone publicly, make sure you have rights to use any brand assets and imagery, and do not use this for deception.
-
+For local development, copy `shop-config.local.example.js` to `shop-config.local.js` and fill in your own keys. Keep keys out of git: the live deploy injects them from GitHub Actions secrets (`GOOGLE_MAPS_API_KEY`, `PAYSTACK_PUBLIC_KEY`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `ADMIN_PASSWORD`).
